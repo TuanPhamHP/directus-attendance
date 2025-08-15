@@ -1,2 +1,6 @@
 .env
 *.env
+uploads/
+database/
+extensions/
+postgres_data/
