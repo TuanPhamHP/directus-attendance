@@ -1,0 +1,24 @@
+services:
+  directus:
+    image: directus/directus:latest
+    ports:
+      - '8055:8055'
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/directus/uploads
+      - ./database:/directus/database
+      - ./extensions:/directus/extensions
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    volumes:
+      - ./postgres_data:/var/lib/postgresql/data
+    ports:
+      - '5433:5432'
